@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Forecast Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input { width: 100px; margin: 5px; }
+    .section { margin-bottom: 20px; }
+    .result { font-weight: bold; margin-top: 15px; }
+    button { padding: 8px 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Forecast Expense Calculator</h2>
+  
+  <div class="section">
+    <h3>Cleaning Rates</h3>
+    1BR Rate: $<input type="number" id="rate1" value="75" step="0.01"><br>
+    2BR Rate: $<input type="number" id="rate2" value="85" step="0.01"><br>
+    3BR Rate: $<input type="number" id="rate3" value="115" step="0.01"><br>
+  </div>
+
+  <div class="section">
+    <h3>Move-Outs</h3>
+    1BR move-outs: <input type="number" id="oneBR" value="0"><br>
+    2BR move-outs: <input type="number" id="twoBR" value="0"><br>
+    3BR move-outs: <input type="number" id="threeBR" value="0"><br>
+  </div>
+
+  <div class="section">
+    <h3>Paint Costs</h3>
+    Paint Rate per SqFt: $<input type="number" id="paintRate" value="0.35" step="0.01"><br>
+    Total SqFt of move-outs: <input type="number" id="sqft" value="0"><br>
+  </div>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div class="section result" id="output"></div>
+
+  <script>
+    function calculate() {
+      // Rates (user adjustable)
+      let rate1 = parseFloat(document.getElementById("rate1").value) || 0;
+      let rate2 = parseFloat(document.getElementById("rate2").value) || 0;
+      let rate3 = parseFloat(document.getElementById("rate3").value) || 0;
+      let paintRate = parseFloat(document.getElementById("paintRate").value) || 0;
+
+      // Inputs
+      let oneBR = parseInt(document.getElementById("oneBR").value) || 0;
+      let twoBR = parseInt(document.getElementById("twoBR").value) || 0;
+      let threeBR = parseInt(document.getElementById("threeBR").value) || 0;
+      let sqft = parseFloat(document.getElementById("sqft").value) || 0;
+
+      // Calculations
+      let cleaning = (oneBR * rate1) + (twoBR * rate2) + (threeBR * rate3);
+      let paint = sqft * paintRate;
+      let total = cleaning + paint;
+
+      document.getElementById("output").innerHTML = 
+        "Cleaning: $" + cleaning.toFixed(2) + "<br>" +
+        "Paint: $" + paint.toFixed(2) + "<br>" +
+        "<strong>Total Forecast: $" + total.toFixed(2) + "</strong>";
+    }
+  </script>
+</body>
+</html>
